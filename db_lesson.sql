@@ -8,19 +8,9 @@
 
 -- Q2 --
 ALTER TABLE people
-  -> ADD department_id INT UNSIGNED;
-
-ALTER TABLE people
-  -> MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
-
-ALTER TABLE people
-  -> MODIFY updated_at TIMESTAMP NOT NULL
-  -> DEFAULT CURRENT_TIMESTAMP
-  -> ON UPDATE CURRENT_TIMESTAMP;
-
-ALTER TABLE people
-  -> MODIFY department_id INT UNSIGNED AFTER email;
-
+  ADD department_id INT UNSIGNED AFTER email,
+  MODIFY created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  MODIFY updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
 
 -- Q3 --
 INSERT INTO departments (name) VALUES ('営業'),('開発'),('経理'),('人事'),('情報システム');
@@ -74,20 +64,18 @@ WHERE person_id = 6;
 SELECT name, age FROM people ORDER BY age DESC;
 
 -- Q6 --
-peopleテーブルからdepartment_idカラムの値が1のレコードを抽出しcreated_atカラムの値を昇順に並べ替えたうえで、name,email,ageの各カラムのデータを取得。
+peopleテーブルからdepartment_idカラムの値が1のレコードを抽出しcreated_atカラムの値を昇順に並べ替えたうえで、name,email,ageの各カラムの値を取得。
 
 -- Q7 --
 SELECT name FROM people WHERE (age >= 20 AND age < 30 AND gender = 2) OR (age >= 40 AND age < 50 AND gender = 1);
 
 -- Q8 --
-SELECT name, age FROM people WHERE department_id = 1  ORDER BY age;
+SELECT * FROM people WHERE department_id = 1  ORDER BY age;
 
 -- Q9 --
 SELECT AVG(age) AS average_age FROM people WHERE department_id = 2;
 
 -- Q10 --
-SELECT p.person_id, p.name, d.name, r.content FROM people p join departments d AND reports r ON p.department_id = d.department_id, OR p.person_id = r.person_id;
-
 SELECT p.name, d.name, r.content
 FROM people p
 INNER JOIN departments d
